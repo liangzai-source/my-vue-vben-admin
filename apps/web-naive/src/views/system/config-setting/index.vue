@@ -146,13 +146,19 @@ async function handleSave() {
 
 <template>
   <Page auto-content-height>
-    <NSpin :show="loading">
-      <NCard :bordered="false" class="h-full rounded-lg shadow-sm">
+    <NSpin :show="loading" class="h-full" content-class="h-full">
+      <NCard
+        :bordered="false"
+        class="h-full rounded-lg shadow-sm"
+        content-style="display: flex; flex-direction: column; height: 100%; min-height: 0;"
+      >
         <NTabs
           v-if="categories.length > 0"
           v-model:value="activeTab"
           type="line"
           animated
+          style="display: flex; flex: 1; flex-direction: column; min-height: 0"
+          pane-wrapper-style="flex: 1; min-height: 0; overflow-y: auto; padding-right: 8px;"
         >
           <NTabPane
             v-for="cat in categories"
@@ -354,25 +360,28 @@ async function handleSave() {
                     </NFormItemGi>
                   </template>
                 </NGrid>
-
-                <!-- 保存按钮 -->
-                <div class="mt-6 pt-4 border-t flex items-center gap-3">
-                  <NButton
-                    v-if="checkPermission('system:config-setting:save')"
-                    type="primary"
-                    :loading="saving"
-                    @click="handleSave"
-                  >
-                    {{ $t('system.configSetting.save') || '保存配置' }}
-                  </NButton>
-                  <span class="text-xs text-gray-400">
-                    保存后立即生效并同步刷新后台内存缓存
-                  </span>
-                </div>
               </NForm>
             </div>
           </NTabPane>
         </NTabs>
+
+        <!-- 固定在底部的保存栏 -->
+        <div
+          v-if="categories.length > 0"
+          class="shrink-0 pt-4 mt-2 border-t border-gray-200 dark:border-gray-700 flex items-center gap-3"
+        >
+          <NButton
+            v-if="checkPermission('system:config-setting:save')"
+            type="primary"
+            :loading="saving"
+            @click="handleSave"
+          >
+            {{ $t('system.configSetting.save') || '保存配置' }}
+          </NButton>
+          <span class="text-xs text-gray-400">
+            保存后立即生效并同步刷新后台内存缓存
+          </span>
+        </div>
       </NCard>
     </NSpin>
   </Page>
