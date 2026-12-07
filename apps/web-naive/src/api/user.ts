@@ -15,7 +15,7 @@ export namespace UserApi {
     account: string;
     password: string;
     mobile: string;
-    status: boolean;
+    status: number;
     lastLoginTime: Date;
     lastLoginIp: string;
     miniOpenid: string;
@@ -29,7 +29,7 @@ export namespace UserApi {
     account?: string;
     password?: string;
     mobile?: string;
-    status?: boolean;
+    status?: number;
     lastLoginTime?: Date;
     lastLoginIp?: string;
     miniOpenid?: string;

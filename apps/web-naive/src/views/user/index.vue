@@ -44,13 +44,7 @@ async function onStatusChange(
     return await statusChangeFunc(newVal, row, showConfirm);
   }
   if (showConfirm) {
-    const rowName =
-      (row as any).name ||
-      (row as any).nickname ||
-      (row as any).title ||
-      (row as any).account ||
-      (row as any).username ||
-      row.id;
+    const rowName = row.nickname;
     const isConfirm = await asyncConfirm({
       title: $t('common.tip'),
       content: $t('common.statusConfirm', [
@@ -71,7 +65,7 @@ async function onCellUpdate(val: any, row: any, field: string) {
       ...row,
       [field]: val,
     });
-    gridApi.query();
+    await gridApi.query();
     return true;
   } catch (error) {
     console.error('更新字段失败:', error);
@@ -100,7 +94,7 @@ const formOptions: VbenFormProps = {
           },
           {
             label: '禁用',
-            value: 0,
+            value: 2,
           },
         ],
       },

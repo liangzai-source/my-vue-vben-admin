@@ -62,14 +62,11 @@ export function useStatusChange<T = Recordable>(
       ? options
       : (optionsOrAfterSuccess ?? options);
 
-  // 默认配置（字段名默认值：id/name）
+  // 默认配置（字段名默认值：id/name，状态默认 1=启用、2=禁用）
   const defaultConfig = {
     statusTextMap: {
-      0: $t('common.disableStatus'), // 禁用
-      1: $t('common.enableStatus'), // 启用
-      2: $t('common.disableStatus'), // 禁用
-      false: $t('common.disableStatus'), // 禁用
-      true: $t('common.enableStatus'), // 启用
+      1: $t('common.enableStatus'),
+      2: $t('common.disableStatus'),
     },
     rowNameField: 'name', // 默认取name字段
     rowIdField: 'id', // 默认取id字段
@@ -102,16 +99,11 @@ export function useStatusChange<T = Recordable>(
       rowNameField ?? defaultConfig.rowNameField,
       defaultConfig.rowIdField,
     );
-    let statusText = defaultConfig.statusTextMap[String(newStatus)] || '';
-    if (!statusText) {
-      statusText =
-        newStatus === 1 ||
-        newStatus === true ||
-        newStatus === '1' ||
-        newStatus === 'true'
-          ? $t('common.enableStatus')
-          : $t('common.disableStatus');
-    }
+    const statusText =
+      defaultConfig.statusTextMap[String(newStatus)] ||
+      (newStatus === 1
+        ? $t('common.enableStatus')
+        : $t('common.disableStatus'));
     if (showConfirm) {
       // 确认弹窗（用户取消则返回false）
       const isConfirm = await asyncConfirm({
@@ -121,12 +113,7 @@ export function useStatusChange<T = Recordable>(
       if (!isConfirm) return false;
     }
 
-    // 调用状态更新接口（将布尔值规整为数值 1/0）
-    let sendStatus = newStatus;
-    if (typeof newStatus === 'boolean') {
-      sendStatus = newStatus ? 1 : 0;
-    }
-    await updateStatusApi(rowId, sendStatus);
+    await updateStatusApi(rowId, newStatus);
 
     // 可选执行刷新/回调
     if (afterSuccess) {

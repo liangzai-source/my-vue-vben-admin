@@ -75,6 +75,10 @@ export function useUserColumns<T = UserApi.User>(
               ? onStatusChange(newVal, row, 'status', true)
               : onCellUpdate?.(newVal, row, 'status'),
         },
+        options: [
+          { label: $t('common.enabled'), value: 1 },
+          { label: $t('common.disabled'), value: 2 },
+        ],
         name: 'CellSwitch',
       },
       visible: checkPermission('user:status'),

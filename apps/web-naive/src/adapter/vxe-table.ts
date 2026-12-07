@@ -535,20 +535,8 @@ setupVbenVxeTable({
       renderTableDefault({ attrs, props, options }, { column, row }) {
         const loadingKey = `__loading_${column.field}`;
         const switchOptions = options ?? attrs?.options ?? props?.options;
-        const checkedItem =
-          switchOptions?.find(
-            (item: any) =>
-              item.value === 1 || item.value === '1' || item.value === true,
-          ) ?? switchOptions?.[0];
-        const uncheckedItem =
-          switchOptions?.find(
-            (item: any) =>
-              item.value === 2 ||
-              item.value === '2' ||
-              item.value === 0 ||
-              item.value === '0' ||
-              item.value === false,
-          ) ?? switchOptions?.[1];
+        const checkedItem = switchOptions?.[0];
+        const uncheckedItem = switchOptions?.[1];
 
         const checkedValue = checkedItem?.value ?? 1;
         const uncheckedValue = uncheckedItem?.value ?? 2;

@@ -31,7 +31,7 @@ const defaultFormData: UserApi.UserSaveReq & { id?: number } = {
   account: undefined,
   password: undefined,
   mobile: undefined,
-  status: undefined,
+  status: 1,
   lastLoginTime: undefined,
   lastLoginIp: undefined,
   miniOpenid: undefined,
@@ -173,7 +173,11 @@ function formConfirm() {
           />
         </NFormItemGi>
         <NFormItemGi :span="24" :label="$t('user.status')" path="status">
-          <NSwitch v-model:value="formData.status" />
+          <NSwitch
+            v-model:value="formData.status"
+            :checked-value="1"
+            :unchecked-value="2"
+          />
         </NFormItemGi>
         <NFormItemGi
           :span="24"
