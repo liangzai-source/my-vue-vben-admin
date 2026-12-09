@@ -4,7 +4,7 @@
   "title": "用户管理",
   "list": "用户列表",
   "nickname": "昵称",
-  "avatar": "头像URL",
+  "avatar": "头像",
   "account": "账号",
   "password": "密码",
   "passwordPlaceholder": "留空表示不修改密码",
