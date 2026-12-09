@@ -36,6 +36,20 @@ export namespace UserApi {
     offOpenid?: string;
     wechatUnionid?: string;
   }
+
+  export interface UserLoginLog {
+    id: number;
+    personnelId: number;
+    type: number;
+    clientInfo: string;
+    ipAddress: string;
+    ipRegion: string;
+    expiresAt: string;
+    rememberMe: boolean;
+    lastActiveAt?: null | string;
+    createdAt: string;
+    deletedAt?: null | string;
+  }
 }
 
 /**
@@ -76,4 +90,17 @@ export async function userUpdateStatusApi(id: number | string, status: any) {
  */
 export async function userDeleteApi(id: number | string) {
   return requestClient.post<DeleteResponse>(`/user/delete/${id}`);
+}
+
+/**
+ * 获取用户历史登录记录
+ */
+export async function userLoginLogsApi(
+  id: number | string,
+  param: { page?: number; pageSize?: number } = {},
+) {
+  return requestClient.post<ListResponse<UserApi.UserLoginLog>>(
+    `/user/login-logs/${id}`,
+    param,
+  );
 }

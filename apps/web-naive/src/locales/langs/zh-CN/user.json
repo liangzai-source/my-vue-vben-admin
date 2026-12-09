@@ -16,5 +16,21 @@
   "offOpenid": "公众号openid",
   "wechatUnionid": "微信开放平台unionid",
   "createdAt": "创建时间",
-  "updatedAt": "更新时间"
+  "updatedAt": "更新时间",
+  "detailTitle": "用户详情",
+  "basicInfo": "基本信息",
+  "loginLogs": "登录记录",
+  "loginTime": "登录时间",
+  "loginIp": "登录 IP",
+  "ipRegion": "IP 归属地",
+  "clientInfo": "客户端信息",
+  "lastActiveAt": "最后活跃",
+  "expiresAt": "过期时间",
+  "rememberMe": "记住登录",
+  "sessionStatus": "会话状态",
+  "sessionActive": "在线 / 有效",
+  "sessionInactive": "已失效 / 注销",
+  "loginLogDetail": "登录详情",
+  "yes": "是",
+  "no": "否"
 }

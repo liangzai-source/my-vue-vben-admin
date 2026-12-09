@@ -16,5 +16,21 @@
   "offOpenid": "Off openid",
   "wechatUnionid": "Wechat unionid",
   "createdAt": "Created at",
-  "updatedAt": "Updated at"
+  "updatedAt": "Updated at",
+  "detailTitle": "User Details",
+  "basicInfo": "Basic Info",
+  "loginLogs": "Login History",
+  "loginTime": "Login Time",
+  "loginIp": "Login IP",
+  "ipRegion": "IP Location",
+  "clientInfo": "Client Info",
+  "lastActiveAt": "Last Active",
+  "expiresAt": "Expires At",
+  "rememberMe": "Remember Me",
+  "sessionStatus": "Session Status",
+  "sessionActive": "Active",
+  "sessionInactive": "Expired / Logged Out",
+  "loginLogDetail": "Login Details",
+  "yes": "Yes",
+  "no": "No"
 }

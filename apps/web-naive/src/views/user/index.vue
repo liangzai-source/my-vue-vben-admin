@@ -23,9 +23,11 @@ import { useTableAction } from '#/hooks/tableAction';
 import { asyncConfirm } from '#/utils/tools';
 
 import { useUserColumns } from './hooks';
+import Detail from './modules/detail.vue';
 import Form from './modules/form.vue';
 
 const { onActionClick } = useTableAction<UserApi.User>({
+  detail: onDetail,
   update: onUpdate,
   delete: onDelete,
 });
@@ -120,6 +122,15 @@ const [FormDrawer, formDrawerApi] = useVbenDrawer({
   destroyOnClose: true,
 });
 
+const [DetailDrawer, detailDrawerApi] = useVbenDrawer({
+  connectedComponent: Detail,
+  destroyOnClose: true,
+});
+
+function onDetail(row: UserApi.User) {
+  detailDrawerApi.setData(row).open();
+}
+
 function onUpdate(row: UserApi.User) {
   formDrawerApi.setData(cloneDeep(row)).open();
 }
@@ -142,6 +153,7 @@ function onCreate() {
 <template>
   <Page auto-content-height>
     <FormDrawer @success="onRefresh" />
+    <DetailDrawer />
     <Grid :table-title="$t('user.list')">
       <template #toolbar-tools>
         <IconButton

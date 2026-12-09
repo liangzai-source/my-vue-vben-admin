@@ -27,6 +27,12 @@ export function useUserColumns<T = UserApi.User>(
 ): VxeTableGridOptions<UserApi.User>['columns'] {
   const actionOptions = processTableActions([
     {
+      code: 'detail',
+      btnText: $t('common.detail'),
+      icon: 'ant-design:eye-outlined',
+      perCode: 'user:detail',
+    },
+    {
       code: 'update',
       perCode: 'user:update',
     },
